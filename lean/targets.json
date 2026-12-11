@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084618-AE29-DissipatorSpectralDiskConjectureTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite jump family defined below with $\\nu_{q,2}>0$, the spectrum of $\\mathcal L/\\nu_{q,2}$ lies in the closed unit disk centered at $-1$. Thus, for every $\\lambda\\in\\mathbb C$ and every nonzero matrix $X$ with $\\mathcal L(X)=\\lambda X$,\n$$\\left|1+\\frac{\\lambda}{\\nu_{q,2}}\\right|\\le 1.$$\nFor a canonical family of jumps as defined below, the scales also satisfy $\\nu_{q,2}\\le \\nu_{q,1}$.",
+          "title": "Spectral disk conjecture for purely dissipative generators with the completely positive scale",
+          "value": "The proposed bound encloses the entire spectrum of a dissipative quantum generator using an operator norm derived from its completely positive part. It uses a scale bounded above by the sum of the canonical rates."
+        },
+        "zh": {
+          "statement": "对下述每个满足 $\\nu_{q,2}>0$ 的跃迁算符族及其纯耗散 Lindblad 生成元，$\\mathcal L/\\nu_{q,2}$ 的谱都包含在以 $-1$ 为圆心、半径为 $1$ 的闭圆盘中。也就是说，对任意 $\\lambda\\in\\mathbb C$ 和任意满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X$，都有\n$$\\left|1+\\frac{\\lambda}{\\nu_{q,2}}\\right|\\le 1.$$\n对下述规范形式的跃迁算符族，两个尺度还满足 $\\nu_{q,2}\\le \\nu_{q,1}$。",
+          "title": "完全正部分定标的耗散生成元谱圆盘猜想",
+          "value": "这一谱界用完全正部分导出的算子范数围住耗散量子生成元的整个谱。该尺度至多为规范形式下的速率之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dariusz Chruściński",
+          "Sergey Denisov",
+          "Wojciech Tarnowski",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section Four, page sixteen, Conjecture Two and Equation Sixty-Eight. The canonical normalization and first scale are on page fourteen, and the completely positive part is defined on page fifteen.",
+        "path": "README.md",
+        "prior_credit": "The four cited authors proposed the disk bound and scale comparison together as Conjecture Two of their preprint.",
+        "revision": "6ff3a257ab8f39c235f857352795ac2d98cb86f3",
+        "sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752"
+      },
+      "state": "preparing",
+      "target_digest": "52d415f4374915a88de997df203c337ed5a4746371542ac186c329b5846725b5"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "这一谱界用完全正部分导出的算子范数围住耗散量子生成元的整个谱。该尺度至多为规范形式下的速率之和。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty family or an all-zero rate family has zero Gram sum and zero second scale. Only the disk clause is guarded by positive scale. The ordering allows equality, and so does the disk boundary.",
+        "correspondence": {
+          "conclusion": "Every complex eigenpair with a nonzero eigenmatrix satisfies the closed disk inequality at positive scale. For every canonical family the second scale is at most the first.",
+          "correspondence": "The normalized eigenvalue is in the stated disk exactly when its translate by one has modulus at most one. On the nonempty compact unit sphere the supremum of the real quadratic form is a maximum, and positive semidefiniteness makes it the operator norm.",
+          "definitions": "The completely positive part and its adjoint applied to the identity give the two weighted matrix sums. The second scale is the operator norm of the positive semidefinite matrix given by the latter sum. The first scale is the sum of the canonical rates.",
+          "hypotheses": "The dimension is positive and finite. The jump matrices are complex square matrices with real nonnegative rates and zero Hamiltonian. The spectrum clause assumes a positive second scale. The comparison clause assumes that the given jump family is traceless and Hilbert–Schmidt orthonormal.",
+          "reviewer": "site-review-XZToQbLvFZnpmnKKtLQWnhsuNJCxEfb2hz9IwUxj7Ys",
+          "scope": "The disk clause follows the general representation in Equation Sixty-Six. The original first scale is defined for the canonical representation in Equations Fifty-Eight and Fifty-Nine. The target preserves both clauses and assigns them to the four authors of the preprint.",
+          "source_statement": "Section Four of the fixed preprint states Conjecture Two on page sixteen with both a closed unit disk centered at negative one under the second scaling and a comparison with the first scale."
+        },
+        "dependencies": "The target imports Mathlib for matrices, finite sums, complex norms and real suprema. The operator norm identity is the one quoted after Equation Sixty-Eight. The corrected-map formulation uses the same disk bound through the spectral shift in Equation Seventy-Two.",
+        "domains": "The two natural number parameters give matrix size and the size of the jump family. Rates are real, matrices and eigenvalues are complex, and the full matrix space is the domain of the generator.",
+        "evidence": {
+          "audit_sha256": "82f3716ec48c0816860ba77eb911ba44f7c1fd6629a066f34aeb437ae2a7ea7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8975bccd11ab7093237d4444acb32b8aa8499b2fa5aa97cbf52b239f1161c156"
+        },
+        "nonvacuity": "In dimension two a single off-diagonal matrix unit at unit rate is traceless, has Hilbert–Schmidt norm one and has a positive second scale. Its generator on an off-diagonal matrix unit supplies a nonzero eigenmatrix, so both implications admit instances with their hypotheses met.",
+        "preparer": "site-publication-6ff3a257ab8f39c235f857352795ac2d98cb86f3",
+        "reviewer": "site-review-XZToQbLvFZnpmnKKtLQWnhsuNJCxEfb2hz9IwUxj7Ys",
+        "source_sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752",
+        "target_digest": "52d415f4374915a88de997df203c337ed5a4746371542ac186c329b5846725b5"
+      },
       "source": {
         "authors": [
           "Dariusz Chruściński",
@@ -37,7 +61,7 @@
         "revision": "6ff3a257ab8f39c235f857352795ac2d98cb86f3",
         "sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52d415f4374915a88de997df203c337ed5a4746371542ac186c329b5846725b5"
     }
   }

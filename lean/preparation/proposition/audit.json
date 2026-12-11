@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded. The empty family is permitted and produces zero sums, including the Gram sum and the rate sum.",
+      "clause": "finite-dissipative-domain",
+      "conclusion": "Both conclusions are obligations in this domain. The canonical hypothesis applies to the comparison clause alone.",
+      "definitions": "Natural number sizes and finite index types encode the dimensions and labels of complex square jump matrices. The rates are real numbers.",
+      "dependencies": "The indexing uses standard finite types. The general GKLS formula and the zero-Hamiltonian specialization are on pages three, four, twelve and fifteen.",
+      "hypotheses": "The rate predicate is pointwise nonnegativity. A zero-rate term can be dropped from both scale definitions and from the generator. The expression has no Hamiltonian contribution.",
+      "nonvacuity": "A complex two by two matrix unit at rate one instantiates the general finite family and gives a nonzero dissipator.",
+      "quantifiers": "The target quantifies over each positive finite dimension and over every finite family size, with the rate and matrix supplied for every index.",
+      "scope_and_credit": "The authors use the general purely dissipative representation for the second scale. The target keeps the finite complex matrix scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each term with rate zero vanishes. If the Gram matrix is zero, both multiplication terms are zero and the completely positive part also vanishes.",
+      "clause": "completely-positive-part-and-generator",
+      "conclusion": "The generator subtracts half the sum of left and right multiplication by the Gram matrix from the completely positive term. This is the anticommutator in Equation Sixty-Seven.",
+      "definitions": "The first weighted sum uses the jump on the left and its conjugate transpose on the right. Applying the Hilbert–Schmidt adjoint to the identity reverses these two factors.",
+      "dependencies": "The adjoint convention is the Hilbert–Schmidt duality in Equation Fifty-Four. The frozen expression uses finite sums and Mathlib matrix multiplication.",
+      "hypotheses": "Real nonnegative weights make the first map completely positive and the Gram sum positive semidefinite. No trace condition or normality condition is required at this step.",
+      "nonvacuity": "Taking a single off-diagonal matrix unit of rate one produces a nonzero Gram matrix and a nonzero action on the full matrix space.",
+      "quantifiers": "The Gram sum uses every jump label and the generator is defined on every complex square matrix in the given dimension.",
+      "scope_and_credit": "The original authors specify the general weighted GKLS expression on page fifteen in Equations Sixty-Six and Sixty-Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the Gram matrix vanishes the set of Rayleigh values is the singleton zero. Taking the supremum never uses an empty unit sphere in the target domain.",
+      "clause": "operator-norm-scale",
+      "conclusion": "The form is continuous and real on a compact unit sphere, so its real supremum is the top Rayleigh value and equals the operator norm. The norm identity after Equation Sixty-Eight then gives the requested scale.",
+      "definitions": "The vector norm constraint is a sum of squared coordinate norms equal to one. The indexed quadratic form multiplies the Gram matrix by the vector and pairs it with the conjugate vector.",
+      "dependencies": "Finite-dimensional compactness and the spectral characterization of a positive semidefinite matrix justify the supremum implementation. Equation Sixty-Eight and its following text identify the induced map norms.",
+      "hypotheses": "The Gram matrix is positive semidefinite because all the weights are nonnegative. The dimension is positive so the unit sphere is nonempty.",
+      "nonvacuity": "A coordinate vector in dimension at least one has unit norm. With a single nonzero off-diagonal matrix unit at unit rate one Rayleigh value is one.",
+      "quantifiers": "The scale is defined separately for each jump family and takes a supremum over every unit vector in its underlying complex Euclidean space.",
+      "scope_and_credit": "The authors define the scale from the completely positive part of the same fixed representation on pages fifteen and sixteen. The argument uses no pure-state evaluation of the generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. Zero is a permitted eigenvalue and meets the boundary. The implication asks for no quotient inequality when the scale is zero.",
+      "clause": "closed-spectral-disk",
+      "conclusion": "The required modulus is at most one. This describes the closed disk and keeps the positive direction of the original conjecture.",
+      "definitions": "The normalized spectral point is the eigenvalue divided by the real scale viewed as a complex scalar. The complex modulus of that point plus one is its distance from negative one.",
+      "dependencies": "The eigenpair characterization of the spectrum uses finite dimension over the complex numbers. Equation Fifty-Six and Conjecture Two give the equivalent closed disk formulation.",
+      "hypotheses": "The positivity guard makes the reciprocal defined. A nonzero matrix and the stated eigen-equation are exactly the conditions for an eigenpair on the full matrix space.",
+      "nonvacuity": "In dimension two at rate one an off-diagonal matrix unit can serve as the sole jump. The diagonal projector onto its range is a nonzero zero-eigenmatrix, so the closed boundary is realized at positive scale.",
+      "quantifiers": "For each admissible family and positive second scale the condition ranges over every complex eigenvalue and every corresponding nonzero matrix.",
+      "scope_and_credit": "The assertion is Conjecture Two on page sixteen. Equations Sixty-Nine through Seventy-Six give its disk part in the equivalent language of the corrected map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. If the rate sum is zero then all the nonnegative rates are zero. Both scales are zero in that case and for the empty family.",
+      "clause": "canonical-first-scale-comparison",
+      "conclusion": "The second scale is at most the sum of the canonical rates, keeping the order in the last sentence of Conjecture Two.",
+      "definitions": "The second scale is the Gram operator norm. The first scale in the conclusion is the sum of all rates indexed by the canonical family.",
+      "dependencies": "The first scale comes from Equations Fifty-Eight and Fifty-Nine. The second comes from Equation Sixty-Eight. Canonical normalization makes the Gram trace equal the rate sum.",
+      "hypotheses": "The family must be traceless and Hilbert–Schmidt orthonormal. The second scale does not have to be positive for the comparison.",
+      "nonvacuity": "A single off-diagonal matrix unit in dimension two is a canonical family at unit rate and its two scales both equal one.",
+      "quantifiers": "For every admissible jump family the comparison is stated whenever the jumps in that family satisfy the two canonical normalization conditions.",
+      "scope_and_credit": "The authors include this scale comparison in Conjecture Two. It remains an explicit conjunct of the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty family both pointwise statements are vacuous and the first scale is zero. In dimension one a nonempty traceless orthonormal family cannot exist.",
+      "clause": "canonical-normalization-and-rate-sum",
+      "conclusion": "Each diagonal inner product equals one and all off-diagonal inner products vanish. The resulting first scale is the unrenormalized sum of the given coefficients.",
+      "definitions": "The Hilbert–Schmidt inner product is the trace of the product of the conjugate transpose of the first jump with the second jump. Lean gives the Kronecker delta by a conditional.",
+      "dependencies": "Equation Fifty-Eight and the sentence following it define this normalization. Equation Fifty-Nine gives the rate sum. Mathlib provides matrix trace and conjugate transpose.",
+      "hypotheses": "The two canonical hypotheses are imposed on the given representation and are prerequisites for comparing scales with the first scale of that representation.",
+      "nonvacuity": "A single off-diagonal matrix unit in dimension two has trace zero and inner product one with itself, so the normalization is attainable.",
+      "quantifiers": "The trace condition ranges over every jump. The orthonormality condition ranges over every pair of indices, including equal indices.",
+      "scope_and_credit": "These are the original authors’ canonical conventions for the first scale, incorporated to keep the ordering clause tied to its stated definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8975bccd11ab7093237d4444acb32b8aa8499b2fa5aa97cbf52b239f1161c156",
+  "repository": "lean4human/L4H-20261211-084618-AE29-DissipatorSpectralDiskConjectureTwo",
+  "reviewer_operation": "site-review-XZToQbLvFZnpmnKKtLQWnhsuNJCxEfb2hz9IwUxj7Ys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed fourth section states two obligations in Conjecture Two. The first is the whole-spectrum disk bound for the purely dissipative representation and the second compares its scale with that of the canonical rate sum. The frozen manuscript and target keep both obligations and the definitions supplied by Equations Fifty-Eight, Fifty-Nine and Sixty-Six through Sixty-Eight. The positive-scale guard records the domain of division, while the canonical scale comparison includes zero and equality. The corrected-map reformulation and the illustrative examples introduce no additional obligation of this conjecture.",
+  "source_digest": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752",
+  "target_id": "proposition"
+}

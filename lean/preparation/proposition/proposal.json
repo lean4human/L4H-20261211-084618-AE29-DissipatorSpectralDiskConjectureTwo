@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and $m\\ge 0$ be integers. Choose $L_1,\\ldots,L_m\\in M_n(\\mathbb C)$ and real rates $\\gamma_k\\ge 0$. Write $L_k^\\dagger$ for conjugate transpose. The Hamiltonian term is zero.",
+      "id": "finite-dissipative-domain",
+      "lean_fragment": "∀ (n m : ℕ), 0 < n →\n    ∀ (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin n) (Fin n) ℂ),\n      (∀ k, 0 ≤ γ k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\n\\Phi(X)&=\\sum_{k=1}^m\\gamma_k L_k X L_k^\\dagger,\\\\\nA&=\\Phi^\\ddagger(I_n)=\\sum_{k=1}^m\\gamma_k L_k^\\dagger L_k,\\\\\n\\mathcal L(X)&=\\Phi(X)-\\tfrac12(AX+XA),\n\\end{aligned}$$\nwhere $\\Phi^\\ddagger$ is the Hilbert–Schmidt adjoint.",
+      "id": "completely-positive-part-and-generator",
+      "lean_fragment": "let A : Matrix (Fin n) (Fin n) ℂ :=\n        Finset.univ.sum (fun k : Fin m =>\n          (γ k : ℂ) • (Matrix.conjTranspose (L k) * L k))\n      let ν₂ : ℝ :=\n        sSup {r : ℝ | ∃ x : Fin n → ℂ,\n          Finset.univ.sum (fun i : Fin n => ‖x i‖ ^ 2) = 1 ∧\n            r = Complex.re (Finset.univ.sum (fun i : Fin n =>\n              star (x i) * Finset.univ.sum (fun j : Fin n => A i j * x j)))}\n      let generator : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ :=\n        fun X =>\n          Finset.univ.sum (fun k : Fin m =>\n            (γ k : ℂ) • (L k * X * Matrix.conjTranspose (L k))) -\n          (1 / 2 : ℂ) • (A * X + X * A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The second scale is\n$\\nu_{q,2}=\\lVert\\Phi^\\ddagger\\rVert_{\\infty\\to\\infty}=\\lVert\\Phi\\rVert_{1\\to 1}=\\lVert A\\rVert_{\\mathrm{op}}.$\nThe first two norms on the right are induced by the matrix operator norm and trace norm, respectively. The matrix operator norm is induced by the Euclidean norm on $\\mathbb C^n$. Since $A$ is positive semidefinite, it has the equivalent expression\n$$\\nu_{q,2}=\\max_{\\lVert x\\rVert_2=1} x^\\dagger A x.$$\nHere $x^\\dagger A x$ is real, and the maximum is attained on the finite-dimensional unit sphere.",
+      "id": "operator-norm-scale",
+      "lean_fragment": "let ν₂ : ℝ :=\n        sSup {r : ℝ | ∃ x : Fin n → ℂ,\n          Finset.univ.sum (fun i : Fin n => ‖x i‖ ^ 2) = 1 ∧\n            r = Complex.re (Finset.univ.sum (fun i : Fin n =>\n              star (x i) * Finset.univ.sum (fun j : Fin n => A i j * x j)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite jump family defined below with $\\nu_{q,2}>0$, the spectrum of $\\mathcal L/\\nu_{q,2}$ lies in the closed unit disk centered at $-1$. Thus, for every $\\lambda\\in\\mathbb C$ and every nonzero matrix $X$ with $\\mathcal L(X)=\\lambda X$,\n$$\\left|1+\\frac{\\lambda}{\\nu_{q,2}}\\right|\\le 1.$$",
+      "id": "closed-spectral-disk",
+      "lean_fragment": "(0 < ν₂ →\n        ∀ (lam : ℂ) (X : Matrix (Fin n) (Fin n) ℂ),\n          X ≠ 0 → generator X = lam • X → ‖1 + lam / (ν₂ : ℂ)‖ ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a canonical family of jumps as defined below, the scales also satisfy $\\nu_{q,2}\\le \\nu_{q,1}$.",
+      "id": "canonical-first-scale-comparison",
+      "lean_fragment": "((∀ k, Matrix.trace (L k) = 0) →\n        (∀ j k : Fin m, Matrix.trace (Matrix.conjTranspose (L j) * L k) =\n          (if j = k then (1 : ℂ) else 0)) →\n        ν₂ ≤ Finset.univ.sum (fun k : Fin m => γ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family is in canonical form when $\\operatorname{Tr}(L_k)=0$ for every $k$ and $\\operatorname{Tr}(L_j^\\dagger L_k)=\\delta_{jk}$ for all $j,k$. For such a family, the first scale is $\\nu_{q,1}=\\sum_{k=1}^m\\gamma_k$.",
+      "id": "canonical-normalization-and-rate-sum",
+      "lean_fragment": "((∀ k, Matrix.trace (L k) = 0) →\n        (∀ j k : Fin m, Matrix.trace (Matrix.conjTranspose (L j) * L k) =\n          (if j = k then (1 : ℂ) else 0)) →\n        ν₂ ≤ Finset.univ.sum (fun k : Fin m => γ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ff3a257ab8f39c235f857352795ac2d98cb86f3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement encodes the closed disk condition on every complex eigenpair at positive scale and the comparison with the rate sum for a canonical jump family.",
+      "credit": "Dariusz Chruściński, Sergey Denisov, Wojciech Tarnowski and Karol Życzkowski formulated both claims as Conjecture Two in their 2025 preprint Spectral Delineation of Markov Generators. Section Four gives the definitions of both scales.",
+      "motivation": "The authors seek a spectral enclosure for purely dissipative quantum dynamics that can be scaled without computing the complete spectrum. The norm of the completely positive part supplies the scale.",
+      "statement": "For every finite jump family defined below with $\\nu_{q,2}>0$, the spectrum of $\\mathcal L/\\nu_{q,2}$ lies in the closed unit disk centered at $-1$. Thus, for every $\\lambda\\in\\mathbb C$ and every nonzero matrix $X$ with $\\mathcal L(X)=\\lambda X$,\n$$\\left|1+\\frac{\\lambda}{\\nu_{q,2}}\\right|\\le 1.$$\nFor a canonical family of jumps as defined below, the scales also satisfy $\\nu_{q,2}\\le \\nu_{q,1}$.",
+      "title": "Spectral disk conjecture for purely dissipative generators with the completely positive scale"
+    },
+    "zh": {
+      "contribution": "冻结命题在第二尺度为正时对每个复特征对要求闭圆盘界，并对规范跃迁算符族比较第二尺度与速率之和。",
+      "credit": "Dariusz Chruściński、Sergey Denisov、Wojciech Tarnowski 与 Karol Życzkowski 在二〇二五年的预印本《马尔可夫生成元的谱围限：经典与量子》中将两项断言列为猜想二。两种尺度由论文第四节定义。",
+      "motivation": "原作者希望在无需预先求出完整谱的情况下围住纯耗散量子生成元的谱，因此以完全正部分的诱导范数作为缩放尺度。",
+      "statement": "对下述每个满足 $\\nu_{q,2}>0$ 的跃迁算符族及其纯耗散 Lindblad 生成元，$\\mathcal L/\\nu_{q,2}$ 的谱都包含在以 $-1$ 为圆心、半径为 $1$ 的闭圆盘中。也就是说，对任意 $\\lambda\\in\\mathbb C$ 和任意满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X$，都有\n$$\\left|1+\\frac{\\lambda}{\\nu_{q,2}}\\right|\\le 1.$$\n对下述规范形式的跃迁算符族，两个尺度还满足 $\\nu_{q,2}\\le \\nu_{q,1}$。",
+      "title": "完全正部分定标的耗散生成元谱圆盘猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084618-AE29-DissipatorSpectralDiskConjectureTwo",
+  "review_scope": {
+    "boundary_cases": "An empty family or an all-zero rate family has zero Gram sum and zero second scale. Only the disk clause is guarded by positive scale. The ordering allows equality, and so does the disk boundary.",
+    "correspondence": {
+      "conclusion": "Every complex eigenpair with a nonzero eigenmatrix satisfies the closed disk inequality at positive scale. For every canonical family the second scale is at most the first.",
+      "correspondence": "The normalized eigenvalue is in the stated disk exactly when its translate by one has modulus at most one. On the nonempty compact unit sphere the supremum of the real quadratic form is a maximum, and positive semidefiniteness makes it the operator norm.",
+      "definitions": "The completely positive part and its adjoint applied to the identity give the two weighted matrix sums. The second scale is the operator norm of the positive semidefinite matrix given by the latter sum. The first scale is the sum of the canonical rates.",
+      "hypotheses": "The dimension is positive and finite. The jump matrices are complex square matrices with real nonnegative rates and zero Hamiltonian. The spectrum clause assumes a positive second scale. The comparison clause assumes that the given jump family is traceless and Hilbert–Schmidt orthonormal.",
+      "reviewer": "site-review-XZToQbLvFZnpmnKKtLQWnhsuNJCxEfb2hz9IwUxj7Ys",
+      "scope": "The disk clause follows the general representation in Equation Sixty-Six. The original first scale is defined for the canonical representation in Equations Fifty-Eight and Fifty-Nine. The target preserves both clauses and assigns them to the four authors of the preprint.",
+      "source_statement": "Section Four of the fixed preprint states Conjecture Two on page sixteen with both a closed unit disk centered at negative one under the second scaling and a comparison with the first scale."
+    },
+    "dependencies": "The target imports Mathlib for matrices, finite sums, complex norms and real suprema. The operator norm identity is the one quoted after Equation Sixty-Eight. The corrected-map formulation uses the same disk bound through the spectral shift in Equation Seventy-Two.",
+    "domains": "The two natural number parameters give matrix size and the size of the jump family. Rates are real, matrices and eigenvalues are complex, and the full matrix space is the domain of the generator.",
+    "nonvacuity": "In dimension two a single off-diagonal matrix unit at unit rate is traceless, has Hilbert–Schmidt norm one and has a positive second scale. Its generator on an off-diagonal matrix unit supplies a nonzero eigenmatrix, so both implications admit instances with their hypotheses met.",
+    "preparer": "site-publication-6ff3a257ab8f39c235f857352795ac2d98cb86f3",
+    "reviewer": "site-review-XZToQbLvFZnpmnKKtLQWnhsuNJCxEfb2hz9IwUxj7Ys",
+    "source_sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752",
+    "target_digest": "52d415f4374915a88de997df203c337ed5a4746371542ac186c329b5846725b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dariusz Chruściński",
+      "Sergey Denisov",
+      "Wojciech Tarnowski",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Four, page sixteen, Conjecture Two and Equation Sixty-Eight. The canonical normalization and first scale are on page fourteen, and the completely positive part is defined on page fifteen.",
+    "path": "README.md",
+    "prior_credit": "The four cited authors proposed the disk bound and scale comparison together as Conjecture Two of their preprint.",
+    "revision": "6ff3a257ab8f39c235f857352795ac2d98cb86f3",
+    "sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752"
+  },
+  "source_digest": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752",
+  "sources": {
+    "README.md": {
+      "sha256": "a5d0609f7c8b3998fa26a17dbd7836ac2f616c6c1547b8eeeeda5be63b818752"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 0 < n →\n    ∀ (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin n) (Fin n) ℂ),\n      (∀ k, 0 ≤ γ k) →\n      let A : Matrix (Fin n) (Fin n) ℂ :=\n        Finset.univ.sum (fun k : Fin m =>\n          (γ k : ℂ) • (Matrix.conjTranspose (L k) * L k))\n      let ν₂ : ℝ :=\n        sSup {r : ℝ | ∃ x : Fin n → ℂ,\n          Finset.univ.sum (fun i : Fin n => ‖x i‖ ^ 2) = 1 ∧\n            r = Complex.re (Finset.univ.sum (fun i : Fin n =>\n              star (x i) * Finset.univ.sum (fun j : Fin n => A i j * x j)))}\n      let generator : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ :=\n        fun X =>\n          Finset.univ.sum (fun k : Fin m =>\n            (γ k : ℂ) • (L k * X * Matrix.conjTranspose (L k))) -\n          (1 / 2 : ℂ) • (A * X + X * A)\n      (0 < ν₂ →\n        ∀ (lam : ℂ) (X : Matrix (Fin n) (Fin n) ℂ),\n          X ≠ 0 → generator X = lam • X → ‖1 + lam / (ν₂ : ℂ)‖ ≤ 1) ∧\n      ((∀ k, Matrix.trace (L k) = 0) →\n        (∀ j k : Fin m, Matrix.trace (Matrix.conjTranspose (L j) * L k) =\n          (if j = k then (1 : ℂ) else 0)) →\n        ν₂ ≤ Finset.univ.sum (fun k : Fin m => γ k))\n",
+    "state": "preparing",
+    "target_digest": "52d415f4374915a88de997df203c337ed5a4746371542ac186c329b5846725b5"
+  },
+  "target_id": "proposition"
+}
